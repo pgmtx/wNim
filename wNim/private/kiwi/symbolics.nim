@@ -117,7 +117,7 @@ template `<=`*(lhs: Variable, rhs: Expression | Term | Variable | float): Constr
 template `>=`*(variable: Variable, expression: Expression): Constraint = newTerm(variable) >= expression
 template `>=`*(variable: Variable, term: Term): Constraint = term >= variable
 template `>=`*(first, second: Variable): Constraint = newTerm(first) >= second
-proc `>=`*(variable: Variable, constant: float): Constraint = newTerm(variable) >= constant
+proc `<=`*(variable: Variable, constant: float): Constraint = newTerm(variable) <= constant
 
 # Double relations
 proc `==`*(lhs: float, rhs: Expression | Term | Variable): Constraint = rhs == lhs
@@ -125,9 +125,6 @@ proc `==`*(lhs: float, rhs: Expression | Term | Variable): Constraint = rhs == l
 proc `<=`*(constant: float, expression: Expression): Constraint = newExpression(constant) <= expression
 proc `<=`*(constant: float, term: Term): Constraint = constant <= newExpression(term)
 proc `<=`*(constant: float, variable: Variable): Constraint = constant <= newTerm(variable)
-
-proc `>=`*(constant: float, term: Term): Constraint = newExpression(constant) >= term
-proc `>=`*(constant: float, variable: Variable): Constraint = constant >= newTerm(variable)
 
 # Constraint strength modifier
 proc modifyStrength*(constraint: Constraint, strength: float): Constraint =
